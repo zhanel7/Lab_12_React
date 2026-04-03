@@ -4,13 +4,14 @@ import {
   Text,
   StyleSheet,
   SafeAreaView,
-  useSafeAreaInsets,
   useWindowDimensions,
   TouchableOpacity,
   Platform,
   StatusBar
 } from 'react-native';
 
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface ResponsiveHeaderProps {
   title: string;
@@ -24,13 +25,12 @@ interface ResponsiveHeaderProps {
   };
 }
 
-
 export function ResponsiveHeader({
   title,
   leftAction,
   rightAction
 }: ResponsiveHeaderProps) {
-  const insets = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();          
   const { width, height } = useWindowDimensions();
   const isLandscape = width > height;
   const isTablet = width >= 768;
@@ -89,13 +89,12 @@ export function ResponsiveHeader({
   );
 }
 
-
 interface ResponsiveContainerProps {
   children: React.ReactNode;
 }
 
 export function ResponsiveContainer({ children }: ResponsiveContainerProps) {
-  const insets = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();          
   const { width } = useWindowDimensions();
   const isTablet = width >= 768;
   
@@ -121,7 +120,6 @@ export function ResponsiveContainer({ children }: ResponsiveContainerProps) {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   safeArea: {
